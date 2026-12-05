@@ -46,4 +46,17 @@ There are no npm packages or runtime libraries. Google Fonts are loaded remotely
 
 ## Quality checks
 
+Run the dependency-free structural audit with:
+
+```bash
+python scripts/check_site.py
+```
+
+If Node.js is installed, also run:
+
+```bash
+node --check js/main.js
+node --check js/content.js
+```
+
 See `AGENTS.md` for the scope, conventions, commands and acceptance checklist.
