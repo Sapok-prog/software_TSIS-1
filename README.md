@@ -1,62 +1,120 @@
 # Altynbek Amina — Personal Portfolio
 
-A playful, pink-forward personal portfolio built with semantic HTML5, CSS3 and vanilla JavaScript. The project is static: no framework, backend, database, package manager or third-party runtime dependency is required.
+A responsive, multilingual personal portfolio introducing Amina's education, interests, development journey and portfolio work. The site is built with **semantic HTML5, CSS3 and vanilla JavaScript**. It is a static project: it does not require a framework, backend, database, build step or package manager.
+
+## Live site
+
+- **Deployed portfolio:** https://amigos-luivitonus.gamer.gd/
+
+The site can also be hosted on any static web host that serves HTML, CSS, JavaScript and image files.
 
 ## Run locally
 
-- Open `index.html` directly in a browser, or
-- Run `python -m http.server 8000` from this directory and visit `http://localhost:8000`.
+### Option 1: Open the page
+
+Open `index.html` in a modern web browser.
+
+### Option 2: Start a local HTTP server
+
+From the project root, run:
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+No installation or compilation step is needed.
+
+## Features
+
+- Responsive layout for desktop, tablet and mobile screens.
+- Three interface languages: **English, Kazakh and Russian**.
+- Language preference is retained between visits when browser storage is available.
+- Section navigation with a mobile menu that closes after navigation or when Escape is pressed.
+- Profile, education, developer journey, hobbies/media and contact sections.
+- Requirements register with category filters.
+- Expandable engineering workflow stages and requirement traceability details.
+- Back-to-top control and smooth in-page navigation.
+- Keyboard-operable controls, visible focus indicators and reduced-motion support.
+- External links that open in a new tab use `rel="noopener noreferrer"`.
+- Graceful fallbacks for unavailable local storage, blocked Google Fonts and a missing portrait image.
+
+## Technology
+
+| Area | Implementation |
+|---|---|
+| Structure and content | HTML5 |
+| Styling and responsive layout | CSS3 |
+| Interactions and rendering | Vanilla JavaScript |
+| Languages | English, Kazakh, Russian |
+| Hosting | Static hosting |
+| Backend / database | Not used |
+
+Google Fonts are loaded as an external visual enhancement. The page remains readable with system-font fallbacks if the service is unavailable. No analytics, advertising trackers, visitor accounts, contact form or backend data collection are included.
 
 ## Project structure
 
 ```text
-amina-portfolio/
+.
 ├── index.html
-├── css/style.css
+├── css/
+│   └── style.css
 ├── js/
-│   ├── content.js
+│   ├── main.js
+│   ├── render.js
+│   ├── ui.js
 │   ├── i18n.js
-│   └── main.js
-├── assets/images/
-│   └── ADD_YOUR_PHOTO.txt
+│   ├── content.js
+│   └── data/
+│       ├── content.js
+│       ├── en.js
+│       ├── kk.js
+│       └── ru.js
+├── assets/
+│   └── images/
+│       ├── photo.jpg
+│       └── twinkle.jpg
+├── docs/
+│   ├── TESTING_AND_SECURITY_REPORT.md
+│   ├── USER_TESTING_SHEET.md
+│   ├── results_before.json
+│   └── results_after.json
+├── scripts/
+│   └── check_site.py
+├── tests/
+│   └── browser_tests.py
 ├── AGENTS.md
 └── README.md
 ```
 
-Add your portrait at `assets/images/photo.jpg` when ready. The fallback is a monogram, not a stock image. The Dance section references your Twinkle performance photo at `assets/images/twinkle.jpg`; add that file with the exact name if you want it displayed. `photo.jpg` (portrait) and `twinkle.jpg` (dance photo) are bundled; confirm everyone shown has agreed to publication (see AGENTS.md). Food and game artwork is CSS-generated; no third-party artwork or music is bundled.
+### Main source files
 
-## Interactions
+- `index.html` — page structure, metadata and semantic content.
+- `css/style.css` — design tokens, components, responsive rules and interaction states.
+- `js/main.js` — application entry point and page behaviour.
+- `js/render.js` — rendering of dynamic page sections.
+- `js/ui.js` — navigation and interface controls.
+- `js/i18n.js` — language switching and translated interface strings.
+- `js/data/en.js`, `kk.js`, `ru.js` — language-specific content.
+- `js/data/content.js` — shared content data.
+- `docs/` — test evidence, security review and manual user-testing template.
 
-- Responsive sticky navigation and mobile menu (closes after selecting a link and on Escape).
-- Smooth in-page navigation.
-- Filterable engineering requirement register.
-- Six expandable workflow stages.
-- Back-to-top control.
-- Trilingual interface: Kazakh, Russian and English, available from the persistent header on desktop and mobile. The selected language is retained between visits.
-- Translated page title, description, Open Graph metadata, navigation and accessibility labels.
-- Localized validation-message strings are provided through `window.PORTFOLIO_I18N.getValidationMessage(key)` for future forms; the current portfolio intentionally has no contact form.
-- Visible keyboard focus and reduced-motion support.
-- External links open in a new tab with `noopener noreferrer`.
+## Requirements and engineering documentation
 
-## Content and academic traceability
+The portfolio includes a requirements register and engineering workflow documentation. The interface references the functional requirements (FR), non-functional requirements (NFR), user stories (US), acceptance criteria (AC) and backlog items (BL), together with iteration and verification information.
 
-The provided archive contained a React draft, language JSON files and a short README. It did not contain the original TSIS #1 specification or exact text for FR-01–FR-08, NFR-01–NFR-06, US-01–US-06, AC-01–AC-09 or BL-01–BL-06. The requested IDs are retained in the interface, but their source wording is explicitly marked as not supplied. Do not replace these labels with guessed requirements. Import the exact definitions and traceability links from the original assignment document when available.
-
-The portfolio scope, audience, user goals, constraints, risks, exclusions, iterations and six workflow stages are based on the assignment brief supplied in the conversation.
-
-## Dependencies and privacy
-
-There are no npm packages or runtime libraries. Google Fonts are loaded remotely as progressive enhancement; the page falls back to Georgia and Arial if unavailable. No analytics, trackers, forms, accounts, visitor data collection or backend endpoints are included.
+The original project brief supplied the audience, user goals, scope, constraints, risks, exclusions and two planned iterations. Where the original assignment's full source wording or verification evidence is not available, it should not be inferred or presented as independently verified. See the testing and security report for the review findings and outstanding actions.
 
 ## Quality checks
 
-Run the dependency-free structural audit with:
+Run the static structure audit from the project root:
 
 ```bash
 python scripts/check_site.py
 ```
 
-If Node.js is installed, also run:
+If Node.js is installed, check JavaScript syntax:
 
 ```bash
 node --check js/main.js
@@ -64,9 +122,20 @@ node --check js/i18n.js
 node --check js/content.js
 ```
 
-See `AGENTS.md` for the scope, conventions, commands and acceptance checklist.
+The automated browser suite uses Playwright. Install Playwright and its Chromium browser in your development environment, then run:
 
+```bash
+pip install playwright
+playwright install chromium
+python tests/browser_tests.py . local
+```
 
-## Testing, security and backup
+The latest recorded review is documented in `docs/TESTING_AND_SECURITY_REPORT.md`. It reports the static audit and JavaScript syntax checks passing, and **20 of 20 automated browser tests passing** for the reviewed build. The browser tests cover navigation, language switching and persistence, filters, expandable workflow details, keyboard interaction, mobile-menu behaviour, reduced motion, image fallback, local assets, external-link safety and horizontal overflow at 360px, 768px and 1280px.
 
-See `docs/TESTING_AND_SECURITY_REPORT.md` (test evidence, defect log, security review) and `docs/USER_TESTING_SHEET.md` (manual test with another person). Automated browser suite: `python tests/browser_tests.py <site-dir> <label>` (needs `pip install playwright` + `playwright install chromium`).
+Automated checks do not replace manual usability testing. `docs/USER_TESTING_SHEET.md` is a blank template; it must be completed during a real session with another person. Lighthouse, a full accessibility/contrast audit, and physical-device or cross-browser testing remain outstanding according to the review report.
+
+## Deployment and privacy notes
+
+Upload the project contents while preserving the folder structure. The hosting root should serve `index.html`. After deployment, verify the live URL, language switching, images, navigation and mobile layout.
+
+HTTPS availability and security response headers depend on the hosting provider and must be checked on the deployed site. The bundled `twinkle.jpg` contains other people: confirm that everyone shown and the photographer have approved public publication before deploying it. Do not add private contact details, secrets, analytics or visitor tracking.
