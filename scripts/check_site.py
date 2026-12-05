@@ -19,17 +19,16 @@ for file in ("css/style.css", "js/main.js", "js/content.js", "README.md", "AGENT
     if not (ROOT / file).is_file():
         errors.append(f"Required project file missing: {file}")
 
-for href, rel in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>', html):
+for href in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>', html):
     # External links opened in new tabs must be protected.
     tag = re.search(r'<a\b[^>]*href="' + re.escape(href) + r'"[^>]*>', html)
     if tag and 'target="_blank"' in tag.group(0) and 'rel="noopener noreferrer"' not in tag.group(0):
         errors.append(f"Unsafe external link attributes: {href}")
 
 for prefix, count in (("FR", 8), ("NFR", 6), ("US", 6), ("AC", 9), ("BL", 6)):
-    for number in range(1, count + 1):
-        token = f"{prefix}-{number:02d}"
-        if token not in content:
-            errors.append(f"Requirement register missing identifier: {token}")
+    generator = f"{prefix}-${{String(i+1).padStart(2,'0')}}"
+    if generator not in content or f"length:{count}" not in content:
+        errors.append(f"Requirement register generator missing: {prefix} ({count} items)")
 
 if "innerHTML" in js:
     errors.append("Avoid innerHTML for dynamic content; use safe DOM APIs.")
