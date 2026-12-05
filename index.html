@@ -109,25 +109,44 @@
       <p class="food-footnote">A visual moodboard for two favourites. Add your own food photos anytime.</p>
     </section>
 
-    <section class="section dance-section section-shell" id="dance">
-      <div class="dance-decoration" aria-hidden="true"><span>✳</span><span>♪</span><span>✧</span></div>
-      <div class="dance-copy"><p class="eyebrow">06 — MOVE WITH THE MUSIC</p><h2>Dance is a<br><em>different kind</em><br>of expression.</h2><p>I previously participated in the <strong>Twinkle (Z1)</strong> dance group. I really enjoy dancing to fun, energetic music — it's a way to let go, feel the rhythm and express myself beyond words.</p><div class="dance-caption"><span class="dance-line"></span> A chapter I still remember fondly</div></div><div class="dance-visual">
-      <div class="dance-visual">
-        <div class="dance-frame">
-          <div class="dance-placeholder">
-            <img
-                src="assets/images/twinkle.jpg"
-                alt="Twinkle K-Fest 2022 dance performance"
-                class="dance-photo"
-            >
+    
+<section class="section dance-section section-shell" id="dance">
+    <div class="dance-decoration" aria-hidden="true">
+        <span>✳</span>
+        <span>♪</span>
+        <span>✧</span>
+    </div>
+
+    <div class="dance-copy">
+        <p class="eyebrow">06 — MOVE WITH THE MUSIC</p>
+        <h2>Dance is a<br><em>different kind</em><br>of expression.</h2>
+
+        <p>
+            I previously participated in the <strong>Twinkle (Z1)</strong>
+            dance group. I really enjoy dancing to fun, energetic music —
+            it's a way to let go, feel the rhythm and express myself beyond words.
+        </p>
+
+        <div class="dance-caption">
+            <span class="dance-line"></span>
+            A chapter I still remember fondly
         </div>
-      </div>
-      <span class="dance-side-note">TWINKLE · Z1</span>
-</div>
-    <span class="dance-side-note">TWINKLE · Z1</span>
-</div>
-      
-    </section>
+    </div>
+
+    <div class="dance-visual">
+        <div class="dance-frame">
+            <div class="dance-placeholder">
+                <img
+                    src="assets/images/twinkle.jpg"
+                    alt="Twinkle K-Fest 2022 dance performance"
+                    class="dance-photo"
+                >
+            </div>
+        </div>
+        <span class="dance-side-note">TWINKLE · Z1</span>
+    </div>
+</section>
+
 
     <section class="section gaming-section" id="gaming">
       <div class="gaming-inner section-shell">
@@ -144,38 +163,146 @@
     </section>
 
     <section class="section workflow-section section-shell" id="workflow">
-      <div class="section-heading"><p class="eyebrow">08 — SOFTWARE ENGINEERING TSIS #1</p><h2>Designed with<br><em>intention.</em></h2><p class="heading-aside">A look behind<br>the finished interface.</p></div>
-      <div class="workflow-intro"><p>This portfolio is treated as a small software product: it has an audience, a defined scope, constraints, risks, user needs and a verification plan.</p><div class="source-note"><span class="source-note-icon">i</span><p><strong>Source document needed.</strong> The uploaded ZIP did not include the original TSIS #1 specification. Requirement IDs below are reserved for the exact source wording; they are not silently redefined.</p></div></div>
+      <div class="section-heading">
+        <p class="eyebrow">08 — SOFTWARE ENGINEERING TSIS #1</p>
+        <h2>Designed with<br><em>intention.</em></h2>
+        <p class="heading-aside">A look behind<br>the finished interface.</p>
+      </div>
+      <div class="workflow-intro">
+        <p>This portfolio is treated as a small software product. The requirements below define what visitors should be able to do, the quality expected from the website, and how each requirement is connected to implementation and verification.</p>
+      </div>
+
       <div class="scope-grid">
-        <article><span>TARGET AUDIENCE</span><p>Recruiters, academic reviewers, classmates and visitors interested in Amina's background, interests and developer journey.</p></article>
-        <article><span>USER GOALS</span><p>Understand who Amina is, explore her education and interests, follow her learning path and find her public social profiles.</p></article>
-        <article><span>PROJECT SCOPE</span><p>A responsive, static personal portfolio with accessible navigation, personal sections, external links and interactive engineering documentation.</p></article>
-        <article><span>CONSTRAINTS</span><p>Vanilla HTML, CSS and JavaScript; no backend, database, tracking scripts or unnecessary frameworks. Use only supplied personal facts.</p></article>
-        <article><span>RISKS</span><p>Missing source requirements, unavailable image assets, external link changes, font/network availability and responsive or accessibility regressions.</p></article>
-        <article><span>EXCLUSIONS</span><p>Authentication, visitor accounts, contact forms, analytics, hosted music, private contact details and unlicensed third-party artwork.</p></article>
+        <article><span>TARGET AUDIENCE</span><p>Recruiters, instructors, academic reviewers, classmates and peers who want to understand the portfolio owner's background, skills, interests, projects and development process.</p></article>
+        <article><span>USER GOALS</span><p>Read the portfolio clearly; navigate to education, projects, hobbies, workflow documentation and contact details; inspect requirements and engineering decisions; and reach the owner through public contact links.</p></article>
+        <article><span>PROJECT SCOPE</span><p>A responsive, multilingual personal portfolio with profile and education sections, developer journey, hobbies and media, project and workflow information, requirement traceability, and contact links. Interactive details can be expanded or filtered.</p></article>
+        <article><span>CONSTRAINTS</span><p>The implementation uses HTML, CSS and vanilla JavaScript. The site is primarily static and does not require a backend or database. It should avoid unnecessary collection of visitor data, remain usable on common screen sizes and use only accurate personal and project information.</p></article>
+        <article><span>RISKS</span><p>Responsive layout regressions; missing or broken media assets; outdated external links; incomplete translations; inaccessible controls or insufficient contrast; browser clipboard restrictions; and differences between documented requirements and the delivered implementation.</p></article>
+        <article><span>EXCLUSIONS</span><p>Visitor accounts, authentication, payment processing, a database-backed service, behavioural advertising, unnecessary analytics, collection of sensitive visitor information and functionality not included in the stated requirements.</p></article>
       </div>
+
       <div class="traceability">
-        <div class="trace-head"><div><p class="eyebrow">REQUIREMENTS TRACEABILITY</p><h3>Specification <em>register.</em></h3></div><span class="register-state">AWAITING SOURCE TEXT</span></div>
-        <div class="filter-bar" role="group" aria-label="Filter requirement register">
-          <button class="filter-button active" data-filter="all" aria-pressed="true">All items</button><button class="filter-button" data-filter="fr" aria-pressed="false">Functional · 8</button><button class="filter-button" data-filter="nfr" aria-pressed="false">Non-functional · 6</button><button class="filter-button" data-filter="us" aria-pressed="false">User stories · 6</button><button class="filter-button" data-filter="ac" aria-pressed="false">Acceptance · 9</button><button class="filter-button" data-filter="bl" aria-pressed="false">Backlog · 6</button>
+        <div class="trace-head">
+          <div><p class="eyebrow">REQUIREMENTS TRACEABILITY</p><h3>Specification <em>register.</em></h3></div>
+          <span class="register-state">14 REQUIREMENTS · 6 STORIES · 9 CRITERIA</span>
         </div>
-        <div class="register-list" id="register-list" aria-live="polite"></div>
+        <div class="filter-bar" role="group" aria-label="Filter workflow documentation">
+          <button class="filter-button active" type="button" data-workflow-filter="all" aria-pressed="true">All items</button>
+          <button class="filter-button" type="button" data-workflow-filter="fr" aria-pressed="false">Functional · 8</button>
+          <button class="filter-button" type="button" data-workflow-filter="nfr" aria-pressed="false">Non-functional · 6</button>
+          <button class="filter-button" type="button" data-workflow-filter="us" aria-pressed="false">User stories · 6</button>
+          <button class="filter-button" type="button" data-workflow-filter="ac" aria-pressed="false">Acceptance · 9</button>
+          <button class="filter-button" type="button" data-workflow-filter="bl" aria-pressed="false">Backlog · 6</button>
+        </div>
+
+        <div class="register-list" id="workflow-register" aria-live="polite">
+          <div class="register-group" data-workflow-category="fr">
+            <h4>Functional requirements</h4>
+            <details class="stage"><summary><span class="stage-no">FR-01</span><span class="stage-name">Core Content & Section Access</span><span class="stage-caption">Must have</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can view the main sections of the website (profile/overview, education, developer journey, hobbies/media, and contacts) clearly from a single entry point.</p><p><strong>Verified through:</strong> AC-01; US-01; BL-01.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-02</span><span class="stage-name">State & Preference Persistence</span><span class="stage-caption">Session state</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Interactive state and preferences (such as UI expansion or copied-contact status) remain consistent during the session without collecting personal identity data.</p><p><strong>Verified through:</strong> AC-03; US-02; BL-04.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-03</span><span class="stage-name">Section Navigation</span><span class="stage-caption">Desktop & mobile</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can navigate smoothly across core sections (profile/overview, projects, engineering workflow/traceability, contact) via desktop navigation and a mobile menu.</p><p><strong>Verified through:</strong> AC-04, AC-05; US-03; BL-02.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-04</span><span class="stage-name">Requirements Analysis Display</span><span class="stage-caption">Documentation</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>The site presents the target audience, user goals, scope, constraints, risks, exclusions, and functional/non-functional requirements.</p><p><strong>Verified through:</strong> AC-06; US-04; BL-03.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-05</span><span class="stage-name">Engineering Workflow Traceability</span><span class="stage-caption">Lifecycle</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can inspect all stages of the engineering process (requirements analysis, software design, coding, testing, review, launch) and trace how requirements map to implementation and verification.</p><p><strong>Verified through:</strong> AC-07; US-05; BL-05.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-06</span><span class="stage-name">Projects and Skills Showcase</span><span class="stage-caption">Portfolio</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can review project summaries highlighting key architectural/technical decisions and open external links (such as GitHub or live demos).</p><p><strong>Verified through:</strong> AC-08, AC-09; US-06; BL-06.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-07</span><span class="stage-name">Contact Access and Copying</span><span class="stage-caption">Contact actions</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can copy contact details (such as email or handle) with confirmation feedback or follow external links to get in touch.</p><p><strong>Verified through:</strong> AC-08; US-06; BL-06.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">FR-08</span><span class="stage-name">Interactive Detail Filtering/Expansion</span><span class="stage-caption">Interaction</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Users can filter or expand details for workflow stages, requirements, or projects without cluttering the main view.</p><p><strong>Verified through:</strong> AC-07; US-05; BL-05.</p></div></details>
+          </div>
+
+          <div class="register-group" data-workflow-category="nfr">
+            <h4>Non-functional requirements</h4>
+            <details class="stage"><summary><span class="stage-no">NFR-01</span><span class="stage-name">Responsiveness</span><span class="stage-caption">320–480 / 768 / 1280+ px</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>The layout adapts cleanly across mobile (320–480 px), tablet (768 px), and desktop (1280+ px) viewports without horizontal overflow.</p><p><strong>Verified through:</strong> AC-01, AC-02, AC-04, AC-05; US-01, US-03.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">NFR-02</span><span class="stage-name">Usability & Accessibility</span><span class="stage-caption">Inclusive interaction</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Primary content and navigation are intuitive with minimal clicks, touch-friendly controls, semantic HTML, logical keyboard focus order, and readable color contrast.</p><p><strong>Verified through:</strong> AC-01, AC-03–AC-07; US-01–US-05.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">NFR-03</span><span class="stage-name">Privacy</span><span class="stage-caption">Data minimisation</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>The site collects no unnecessary visitor personal data and does not share sensitive user information with third parties.</p><p><strong>Verified through:</strong> AC-03; US-02; BL-04.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">NFR-04</span><span class="stage-name">Security</span><span class="stage-caption">Safe links & input</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Outbound links use safe attributes (rel="noopener noreferrer"), and untrusted input or XSS vulnerabilities are prevented.</p><p><strong>Verified through:</strong> AC-09; US-06; BL-06.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">NFR-05</span><span class="stage-name">Performance</span><span class="stage-caption">Fast response</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Pages load quickly and respond smoothly to navigation, expansion, and scrolling on standard mobile and desktop devices without render-blocking bloat.</p><p><strong>Verified through:</strong> AC-01, AC-02; US-01; BL-01.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">NFR-06</span><span class="stage-name">Maintainability</span><span class="stage-caption">Modular structure</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Markup, styles, and content data are modularly organized so updates to sections, media, or requirements can be made cleanly without breaking layout or logic.</p><p><strong>Verified through:</strong> AC-06, AC-07; US-04, US-05.</p></div></details>
+          </div>
+
+          <div class="register-group" data-workflow-category="us">
+            <h4>User stories & acceptance criteria</h4>
+            <details class="stage"><summary><span class="stage-no">US-01</span><span class="stage-name">Clear Single-Language Content Reading</span><span class="stage-caption">FR-01 · NFR-01, 02, 05</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a visitor (recruiter, instructor, or peer), I want to read all headings, profile details, cards, and engineering documentation clearly so that I can evaluate the portfolio without visual clutter.</p><p><strong>AC-01:</strong> Given the user is on any section of the website, when they view headings, cards, and documentation sections, then all text renders legibly without broken characters or horizontal overflow on desktop and mobile.</p><p><strong>AC-02:</strong> Given the user interacts with page sections and controls on standard devices, when they scroll or open sections, then the layout responds smoothly without render-blocking delays.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">US-02</span><span class="stage-name">Clean Session & Privacy-Safe State</span><span class="stage-caption">FR-02 · NFR-02, 03</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a returning or visiting user, I want interactive UI states to work smoothly without collecting my personal data so that my privacy is respected.</p><p><strong>AC-03:</strong> Given the user interacts with UI controls on the site, when the page runs, then no personal identity data is collected or sent to third-party trackers.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">US-03</span><span class="stage-name">Responsive Cross-Device Section Navigation</span><span class="stage-caption">FR-03 · NFR-01, 02</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a mobile or desktop visitor, I want responsive navigation across key sections so that I can reach profile details, projects, engineering workflow documentation, or contact info easily.</p><p><strong>AC-04:</strong> Given the user is on a desktop screen (1280px+), when they click any navigation link, then the page moves smoothly to the target section.</p><p><strong>AC-05:</strong> Given the user is on a mobile screen (360px), when they open the mobile navigation menu and select a section, then the menu closes, navigates to the section, and keeps zero horizontal scroll.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">US-04</span><span class="stage-name">Inspection of Requirements Analysis Artifacts</span><span class="stage-caption">FR-04 · NFR-02, 06</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a reviewer, I want to read the target audience, user goals, scope, constraints, risks, exclusions, and numbered requirements (FR-01–FR-08, NFR-01–NFR-06) directly on the site so that I can verify the requirements analysis phase.</p><p><strong>AC-06:</strong> Given the user views the Requirements Analysis section, when they read it, then all 8 functional requirements, 6 non-functional requirements, and scope boundaries appear with matching IDs.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">US-05</span><span class="stage-name">End-to-End Engineering Workflow Traceability</span><span class="stage-caption">FR-05, 08 · NFR-02, 06</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a reviewer, I want to explore the engineering lifecycle stages (requirements analysis, software design, coding, testing, review, and launch) and filter or expand stage details so that I can see how requirements trace through implementation and verification.</p><p><strong>AC-07:</strong> Given the user is in the Engineering Workflow section, when they filter or expand a stage or requirement link, then related requirement IDs, design decisions, and verification results display clearly without cluttering the initial view.</p></div></details>
+            <details class="stage"><summary><span class="stage-no">US-06</span><span class="stage-name">Projects Showcase and Safe Contact Actions</span><span class="stage-caption">FR-06, 07 · NFR-04</span><span class="stage-plus">+</span></summary><div class="stage-body"><p><strong>Story:</strong> As a visitor, I want to browse project summaries and copy contact details or open external links safely so that I can review work and reach out.</p><p><strong>AC-08:</strong> Given the user clicks the copy-contact control, when copying to the clipboard succeeds, then the contact value is copied and a confirmation message appears.</p><p><strong>AC-09:</strong> Given the user clicks an external link (such as GitHub or LinkedIn) opening in a new tab, when the link is rendered, then it includes rel="noopener noreferrer".</p></div></details>
+          </div>
+
+          <div class="register-group" data-workflow-category="ac">
+            <h4>Acceptance criteria index</h4>
+            <div class="stage-body">
+              <p><strong>AC-01</strong> — Legible text and no horizontal overflow across desktop and mobile.</p>
+              <p><strong>AC-02</strong> — Smooth interaction and no render-blocking delays during scrolling or expansion.</p>
+              <p><strong>AC-03</strong> — No personal identity data collected or sent to third-party trackers.</p>
+              <p><strong>AC-04</strong> — Desktop navigation moves smoothly to the selected section at 1280px+.</p>
+              <p><strong>AC-05</strong> — Mobile navigation closes after selection, navigates correctly at 360px and has no horizontal scroll.</p>
+              <p><strong>AC-06</strong> — All 8 FRs, 6 NFRs and scope boundaries appear with matching IDs.</p>
+              <p><strong>AC-07</strong> — Expanded/filtered workflow details show related IDs, design decisions and verification results.</p>
+              <p><strong>AC-08</strong> — Successful contact copying produces visible confirmation.</p>
+              <p><strong>AC-09</strong> — External links opened in a new tab include rel="noopener noreferrer".</p>
+            </div>
+          </div>
+
+          <div class="register-group" data-workflow-category="bl">
+            <h4>Prioritized backlog</h4>
+            <div class="stage-body">
+              <div class="table-wrap">
+                <table class="backlog-table">
+                  <thead><tr><th>Priority</th><th>Backlog ID</th><th>User story</th><th>Linked FR/NFR</th><th>Acceptance criteria</th><th>Target iteration</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>P1 · Must</td><td>BL-01</td><td>US-01: Clear single-language content reading</td><td>FR-01, NFR-01, NFR-02, NFR-05</td><td>AC-01, AC-02</td><td>Iteration 1</td><td>Done</td></tr>
+                    <tr><td>P1 · Must</td><td>BL-02</td><td>US-03: Responsive desktop and mobile section navigation</td><td>FR-03, NFR-01, NFR-02</td><td>AC-04, AC-05</td><td>Iteration 1</td><td>Done</td></tr>
+                    <tr><td>P1 · Must</td><td>BL-03</td><td>US-04: Requirements analysis display (FR/NFR/Scope)</td><td>FR-04, NFR-02, NFR-06</td><td>AC-06</td><td>Iteration 1</td><td>Done</td></tr>
+                    <tr><td>P2 · Should</td><td>BL-04</td><td>US-02: Clean session & privacy-safe state</td><td>FR-02, NFR-02, NFR-03</td><td>AC-03</td><td>Iteration 2</td><td>Done</td></tr>
+                    <tr><td>P2 · Should</td><td>BL-05</td><td>US-05: Workflow traceability & interactive stage/filter details</td><td>FR-05, FR-08, NFR-02, NFR-06</td><td>AC-07</td><td>Iteration 2</td><td>Done</td></tr>
+                    <tr><td>P3 · Could</td><td>BL-06</td><td>US-06: Project/hobby cards, copy-contact feedback & safe external links</td><td>FR-06, FR-07, NFR-04</td><td>AC-08, AC-09</td><td>Iteration 2</td><td>Done</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
       <div class="iterations">
-        <div class="iteration-card"><span>ITERATION 01</span><h3>Structure & identity</h3><p>Establish the portfolio structure, content hierarchy, visual direction, navigation and responsive foundations.</p><small>Planned scope · verify against TSIS #1</small></div>
-        <div class="iteration-card"><span>ITERATION 02</span><h3>Interaction & refinement</h3><p>Implement interactive sections, requirement filtering, accessibility refinements and final responsive review.</p><small>Planned scope · verify against TSIS #1</small></div>
+        <div class="iteration-card"><span>ITERATION 01 — CORE STRUCTURE & RESPONSIVE LAYOUT</span><h3>Build the foundation.</h3><p><strong>Scope:</strong> BL-01 (US-01), BL-02 (US-03), BL-03 (US-04).</p><p><strong>Deliverables:</strong> Base page structure covering profile overview, requirements analysis (FR-01–FR-08, NFR-01–NFR-06, audience, goals, scope, constraints, risks and exclusions), responsive CSS layouts, and mobile-menu navigation across 360px mobile, 768px tablet and 1280px+ desktop viewports.</p><small>Backlog status: Done</small></div>
+        <div class="iteration-card"><span>ITERATION 02 — TRACEABILITY & INTERACTIVE POLISH</span><h3>Connect and refine.</h3><p><strong>Scope:</strong> BL-04 (US-02), BL-05 (US-05), BL-06 (US-06).</p><p><strong>Deliverables:</strong> Interactive stage/requirement filtering and expandable details linking requirements (FR-xx, NFR-xx), user stories (US-xx), design decisions, tests, review notes and launch checks; showcase cards; copy-contact confirmation feedback; keyboard-focus visibility; and rel="noopener noreferrer" on external links.</p><small>Backlog status: Done</small></div>
       </div>
-      <div class="workflow-stages"><div class="stages-heading"><p class="eyebrow">FROM IDEA TO RELEASE</p><h3>Engineering <em>workflow.</em></h3></div>
+
+      <div class="workflow-stages">
+        <div class="stages-heading"><p class="eyebrow">FROM IDEA TO RELEASE</p><h3>Engineering <em>workflow.</em></h3></div>
         <div class="stage-list">
-          <details class="stage" open><summary><span class="stage-no">01</span><span class="stage-name">Requirements analysis</span><span class="stage-caption">Understand the brief</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Identify the intended audience, user goals, content, technical constraints and exclusions. The exact TSIS IDs and original acceptance criteria must be checked against the source document before claiming full traceability.</p><div class="stage-tags"><span>Audience</span><span>Scope</span><span>FR / NFR source check</span></div></div></details>
-          <details class="stage"><summary><span class="stage-no">02</span><span class="stage-name">Software design</span><span class="stage-caption">Plan the experience</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Organise the sitemap, section hierarchy, visual tokens, responsive navigation, semantic page structure and interaction patterns before implementation.</p><div class="stage-tags"><span>Sitemap</span><span>UI system</span><span>Responsive layout</span></div></div></details>
-          <details class="stage"><summary><span class="stage-no">03</span><span class="stage-name">Coding</span><span class="stage-caption">Build the interface</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Implement semantic HTML, maintainable CSS and vanilla JavaScript. Keep content data separate, use safe external links and avoid unnecessary backend infrastructure.</p><div class="stage-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div></div></details>
-          <details class="stage"><summary><span class="stage-no">04</span><span class="stage-name">Testing</span><span class="stage-caption">Check behaviour & access</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Verify navigation, mobile menu, expandable stages, filters, external links, keyboard focus, reduced motion and layout at 360px, 768px and 1280px+. No test results are claimed here unless actually run.</p><div class="stage-tags"><span>Functional checks</span><span>Accessibility</span><span>Responsive checks</span></div></div></details>
-          <details class="stage"><summary><span class="stage-no">05</span><span class="stage-name">Review</span><span class="stage-caption">Refine the details</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Review content accuracy, visual consistency, broken links, image placeholders, requirement coverage and any differences between the implementation and original TSIS documentation.</p><div class="stage-tags"><span>Content review</span><span>Traceability review</span><span>Polish</span></div></div></details>
-          <details class="stage"><summary><span class="stage-no">06</span><span class="stage-name">Launch</span><span class="stage-caption">Publish the static site</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Deploy the static files to a suitable static hosting provider after source requirements, assets and final checks are confirmed. No server or database is required.</p><div class="stage-tags"><span>Static hosting</span><span>README</span><span>Release review</span></div></div></details>
+          <details class="stage" open><summary><span class="stage-no">01</span><span class="stage-name">Requirements analysis</span><span class="stage-caption">Understand the brief</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Identify the target audience, user goals, project scope, constraints, risks and exclusions. Define eight functional requirements and six non-functional requirements, then express visitor needs as six user stories with nine acceptance criteria.</p><p><strong>Traceability:</strong> FR-01–FR-08 · NFR-01–NFR-06 · US-01–US-06 · AC-01–AC-09 · BL-01–BL-06.</p><div class="stage-tags"><span>Audience & goals</span><span>Scope</span><span>FR / NFR</span><span>Acceptance criteria</span></div></div></details>
+          <details class="stage"><summary><span class="stage-no">02</span><span class="stage-name">Software design</span><span class="stage-caption">Plan the experience</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Organise the single-page information architecture into profile, education, developer journey, hobbies/media, projects, engineering workflow and contact. Define a consistent visual system, responsive navigation, semantic page structure, multilingual content strategy and expandable documentation patterns.</p><p><strong>Requirements addressed:</strong> FR-01, FR-03, FR-04, FR-05, FR-08; NFR-01, NFR-02, NFR-06.</p><div class="stage-tags"><span>Sitemap</span><span>UI system</span><span>Responsive layout</span><span>Accessibility</span></div></div></details>
+          <details class="stage"><summary><span class="stage-no">03</span><span class="stage-name">Coding</span><span class="stage-caption">Build the interface</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Implement the page with semantic HTML, maintainable CSS and JavaScript. Separate content and language data from interaction logic, implement navigation and expandable/filterable details, provide copy-contact feedback, and add safe attributes to external links.</p><p><strong>Requirements addressed:</strong> FR-01–FR-08; NFR-02–NFR-04, NFR-06.</p><div class="stage-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Safe links</span></div></div></details>
+          <details class="stage"><summary><span class="stage-no">04</span><span class="stage-name">Testing</span><span class="stage-caption">Check behaviour & access</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Check content readability, navigation, mobile-menu closing behaviour, filters, expandable stages, clipboard confirmation, external-link attributes, keyboard focus, privacy behaviour and horizontal overflow at 320–480px, 768px and 1280px+. Record actual outcomes rather than assuming that a requirement passes.</p><p><strong>Acceptance coverage:</strong> AC-01–AC-09. Test evidence should be recorded for each criterion before marking it verified.</p><div class="stage-tags"><span>Functional checks</span><span>Accessibility</span><span>Responsive checks</span><span>Privacy & security</span></div></div></details>
+          <details class="stage"><summary><span class="stage-no">05</span><span class="stage-name">Review</span><span class="stage-caption">Refine the details</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Review content accuracy, translation consistency, visual hierarchy, broken links, missing images, requirement coverage, safe external-link attributes and differences between the acceptance criteria and the implementation. Fix defects and repeat relevant tests.</p><p><strong>Requirements addressed:</strong> NFR-02, NFR-04, NFR-06; all user stories and acceptance criteria.</p><div class="stage-tags"><span>Content review</span><span>Traceability review</span><span>Accessibility review</span><span>Polish</span></div></div></details>
+          <details class="stage"><summary><span class="stage-no">06</span><span class="stage-name">Launch</span><span class="stage-caption">Publish the static site</span><span class="stage-plus">+</span></summary><div class="stage-body"><p>Prepare the final static files, confirm required media assets and translations are present, rerun responsive and functional checks, and publish to a suitable static hosting provider. Confirm that navigation and external links work in the deployed version.</p><p><strong>Release checklist:</strong> all required files included · no broken local assets · responsive checks completed · safe external links · README and project notes updated.</p><div class="stage-tags"><span>Static hosting</span><span>README</span><span>Release review</span></div></div></details>
         </div>
       </div>
     </section>
+
+    <script>
+      (() => {
+        const section = document.querySelector('#workflow');
+        if (!section) return;
+        const buttons = section.querySelectorAll('[data-workflow-filter]');
+        const groups = section.querySelectorAll('[data-workflow-category]');
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const selected = button.dataset.workflowFilter;
+            buttons.forEach((item) => {
+              const active = item === button;
+              item.classList.toggle('active', active);
+              item.setAttribute('aria-pressed', String(active));
+            });
+            groups.forEach((group) => {
+              group.hidden = selected !== 'all' && group.dataset.workflowCategory !== selected;
+            });
+          });
+        });
+      })();
+    </script>
 
     <section class="contact-section section-shell" id="contact">
       <div class="contact-top"><p class="eyebrow">09 — THE NEXT HELLO</p><span class="contact-flower">✳</span></div>
