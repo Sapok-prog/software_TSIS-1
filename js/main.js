@@ -76,4 +76,32 @@
       menuButton?.setAttribute('aria-label', menuLabel(false));
     }
   });
+
+  // Workflow register filter (moved out of inline <script> so the CSP can forbid inline scripts).
+  const workflow = document.querySelector('#workflow');
+  if (workflow) {
+    const wfButtons = workflow.querySelectorAll('[data-workflow-filter]');
+    const wfGroups = workflow.querySelectorAll('[data-workflow-category]');
+    wfButtons.forEach(button => button.addEventListener('click', () => {
+      const selected = button.dataset.workflowFilter;
+      wfButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      wfGroups.forEach(group => { group.hidden = selected !== 'all' && group.dataset.workflowCategory !== selected; });
+    }));
+  }
+
+  // Graceful failure: show the monogram if the portrait is missing or corrupt (replaces inline onerror).
+  const portrait = document.querySelector('.portrait-frame img');
+  if (portrait) {
+    const showFallback = () => {
+      portrait.style.display = 'none';
+      const fallback = portrait.nextElementSibling;
+      if (fallback) fallback.style.display = 'grid';
+    };
+    portrait.addEventListener('error', showFallback);
+    if (portrait.complete && portrait.naturalWidth === 0) showFallback();
+  }
 })();

@@ -23,7 +23,7 @@ amina-portfolio/
 └── README.md
 ```
 
-Add your portrait at `assets/images/photo.jpg` when ready. The fallback is a monogram, not a stock image. The Dance section references your Twinkle performance photo at `assets/images/twinkle.jpg`; add that file with the exact name if you want it displayed. Personal photos are not bundled in this archive. Food and game artwork is CSS-generated; no third-party artwork or music is bundled.
+Add your portrait at `assets/images/photo.jpg` when ready. The fallback is a monogram, not a stock image. The Dance section references your Twinkle performance photo at `assets/images/twinkle.jpg`; add that file with the exact name if you want it displayed. `photo.jpg` (portrait) and `twinkle.jpg` (dance photo) are bundled; confirm everyone shown has agreed to publication (see AGENTS.md). Food and game artwork is CSS-generated; no third-party artwork or music is bundled.
 
 ## Interactions
 
@@ -65,3 +65,8 @@ node --check js/content.js
 ```
 
 See `AGENTS.md` for the scope, conventions, commands and acceptance checklist.
+
+
+## Testing, security and backup
+
+See `docs/TESTING_AND_SECURITY_REPORT.md` (test evidence, defect log, security review) and `docs/USER_TESTING_SHEET.md` (manual test with another person). Automated browser suite: `python tests/browser_tests.py <site-dir> <label>` (needs `pip install playwright` + `playwright install chromium`).

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f7f1ed">
   <meta name="description" content="Altynbek Amina — Information Systems student at KBTU, future Java Backend Developer.">
   <meta property="og:title" content="Altynbek Amina — Personal Portfolio">
@@ -45,7 +47,7 @@
       </div>
       <div class="hero-art" aria-label="Portrait image area">
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <div class="portrait-frame"><img src="assets/images/photo.jpg" alt="Portrait of Altynbek Amina" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="portrait-fallback"><span class="fallback-initials">AA</span><span>Altynbek Amina</span></div></div>
+        <div class="portrait-frame"><img src="assets/images/photo.jpg" alt="Portrait of Altynbek Amina"><div class="portrait-fallback"><span class="fallback-initials">AA</span><span>Altynbek Amina</span></div></div>
         <div class="floating-label label-top">a little bit of everything <span>♡</span></div>
         <div class="floating-label label-bottom"><span class="label-dot"></span> future Java developer</div>
         <span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✧</span>
@@ -58,7 +60,7 @@
     <section class="section section-about section-shell" id="about">
       <div class="section-heading"><p class="eyebrow">01 — A LITTLE INTRODUCTION</p><h2>More than a<br><em>future developer.</em></h2><p class="heading-aside">A mix of logic, creativity<br>and the things I love.</p></div>
       <div class="about-grid">
-        <div class="about-main"><p class="large-copy">I'm Amina — a student at the <strong>School of Information Technology and Engineering (SITE), KBTU</strong>, where I'm studying Information Systems.</p><p>I had a positive experience at Lyceum No. 146. I especially appreciated the strong specialists in mathematics and social studies. That experience helped shape my curiosity and interest in learning.</p><p>Today, I'm developing my programming skills and exploring backend development. Outside of studying, you'll probably find me listening to K-pop, enjoying Korean food, dancing, or watching a story-driven game playthrough.</p><div class="interest-tags"><span>Java</span><span>K-pop</span><span>Korean food</span><span>Dance</span><span>Story games</span></div></div>
+        <div class="about-main"><p class="large-copy">I'm Amina, a student at the School of Information Technology and Engineering (SITE) at Kazakhstan-British Technical University (KBTU), pursuing a degree in Information Systems.</p><p>I had a positive experience at Lyceum No. 146. I especially appreciated the strong specialists in mathematics and social studies. That experience helped shape my curiosity and interest in learning.</p><p>Today, I'm developing my programming skills and exploring backend development. Outside of studying, you'll probably find me listening to K-pop, enjoying Korean food, dancing, or watching a story-driven game playthrough.</p><div class="interest-tags"><span>Java</span><span>K-pop</span><span>Korean food</span><span>Dance</span><span>Story games</span></div></div>
         <aside class="about-aside"><div class="aside-number">01<span>/</span>04</div><p class="aside-quote">“A thoughtful balance of<br><em>structure and imagination.</em>”</p><div class="aside-caption">A small note about me</div></aside>
       </div>
     </section>
@@ -143,14 +145,9 @@
             </div>
         </div>
         <span class="dance-side-note">TWINKLE · Z1</span>
-<<<<<<< HEAD
-      </div>
-    </section>
-=======
     </div>
 </section>
 
->>>>>>> master
 
 
     <section class="section gaming-section" id="gaming">
@@ -168,20 +165,8 @@
     </section>
 
     <section class="section workflow-section section-shell" id="workflow">
-<<<<<<< HEAD
       <div class="section-heading"><p class="eyebrow">08 — SOFTWARE ENGINEERING TSIS #1</p><h2>Designed with<br><em>intention.</em></h2><p class="heading-aside">A look behind<br>the finished interface.</p></div>
       <div class="workflow-intro"><p>This portfolio is treated as a small software product: it has an audience, a defined scope, constraints, risks, user needs and a verification plan.</p></div>
-=======
-      <div class="section-heading">
-        <p class="eyebrow">08 — SOFTWARE ENGINEERING TSIS #1</p>
-        <h2>Designed with<br><em>intention.</em></h2>
-        <p class="heading-aside">A look behind<br>the finished interface.</p>
-      </div>
-      <div class="workflow-intro">
-        <p>This portfolio is treated as a small software product. The requirements below define what visitors should be able to do, the quality expected from the website, and how each requirement is connected to implementation and verification.</p>
-      </div>
-
->>>>>>> master
       <div class="scope-grid">
         <article><span>TARGET AUDIENCE</span><p>Recruiters, instructors, academic reviewers, classmates and peers who want to understand the portfolio owner's background, skills, interests, projects and development process.</p></article>
         <article><span>USER GOALS</span><p>Read the portfolio clearly; navigate to education, projects, hobbies, workflow documentation and contact details; inspect requirements and engineering decisions; and reach the owner through public contact links.</p></article>
@@ -291,30 +276,7 @@
         </div>
       </div>
     </section>
-
-    <script>
-      (() => {
-        const section = document.querySelector('#workflow');
-        if (!section) return;
-        const buttons = section.querySelectorAll('[data-workflow-filter]');
-        const groups = section.querySelectorAll('[data-workflow-category]');
-        buttons.forEach((button) => {
-          button.addEventListener('click', () => {
-            const selected = button.dataset.workflowFilter;
-            buttons.forEach((item) => {
-              const active = item === button;
-              item.classList.toggle('active', active);
-              item.setAttribute('aria-pressed', String(active));
-            });
-            groups.forEach((group) => {
-              group.hidden = selected !== 'all' && group.dataset.workflowCategory !== selected;
-            });
-          });
-        });
-      })();
-    </script>
-
-    <section class="contact-section section-shell" id="contact">
+<section class="contact-section section-shell" id="contact">
       <div class="contact-top"><p class="eyebrow">09 — THE NEXT HELLO</p><span class="contact-flower">✳</span></div>
       <h2>Let's make<br><em>something meaningful.</em></h2>
       <p class="contact-intro">Whether it's about technology, creative ideas or just sharing a favourite song — you can find me here.</p>
@@ -323,7 +285,7 @@
         <a class="social-card" href="https://instagram.com/nikelty10pro" target="_blank" rel="noopener noreferrer"><span class="social-icon instagram-icon">◎</span><span><small>INSTAGRAM</small><strong>@nikelty10pro</strong></span><span class="social-arrow">↗</span></a>
         <a class="social-card" href="https://www.linkedin.com/in/amina-altynbek-917463376" target="_blank" rel="noopener noreferrer"><span class="social-icon linkedin-icon">in</span><span><small>LINKEDIN</small><strong>Altynbek Amina</strong></span><span class="social-arrow">↗</span></a>
       </div>
-      <div class="contact-bottom"><span>ALTYnbek AMINA · KBTU · 2024—2028</span><span>MADE WITH CARE & CURIOSITY ♡</span></div>
+      <div class="contact-bottom"><span>ALTYNBEK AMINA · KBTU · 2024—2028</span><span>MADE WITH CARE & CURIOSITY ♡</span></div>
     </section>
   </main>
   <footer class="site-footer"><a class="footer-mark" href="#home">a.</a><p>© 2026 Altynbek Amina. A personal portfolio.</p><a href="#top">Back to top ↑</a></footer>

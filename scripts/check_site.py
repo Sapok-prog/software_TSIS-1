@@ -43,6 +43,41 @@ if 'property="og:title"' not in html or 'property="og:description"' not in html:
 if "innerHTML" in js:
     errors.append("Avoid innerHTML for dynamic content; use safe DOM APIs.")
 
+
+# ---- Added after review: defects the original audit missed (merge markers, bad markup, security hygiene) ----
+for name in ("index.html", "css/style.css", "js/main.js", "js/i18n.js", "js/content.js", "README.md"):
+    text = (ROOT / name).read_text(encoding="utf-8", errors="replace")
+    if re.search(r"^(<<<<<<<|=======$|>>>>>>>)", text, re.M):
+        errors.append(f"Unresolved git merge-conflict marker in {name}")
+
+for tag in ("section", "div", "article", "details", "main", "header", "nav"):
+    opened = len(re.findall(rf"<{tag}\b", html)); closed = len(re.findall(rf"</{tag}>", html))
+    if opened != closed:
+        errors.append(f"Unbalanced <{tag}>: {opened} opened, {closed} closed")
+
+dupes = {i for i in re.findall(r'\bid="([^"]+)"', html) if re.findall(r'\bid="([^"]+)"', html).count(i) > 1}
+for d in sorted(dupes):
+    errors.append(f"Duplicate id: {d}")
+
+if "Content-Security-Policy" not in html:
+    errors.append("No Content-Security-Policy meta tag")
+if re.search(r"<script>(?!\s*</script>)", html) or re.search(r'\son\w+="', html):
+    errors.append("Inline script/handler present (conflicts with script-src 'self')")
+for f in ("index.html", "css/style.css", "js/main.js", "js/i18n.js", "js/content.js"):
+    t = (ROOT / f).read_text(encoding="utf-8", errors="replace")
+    for url in re.findall(r"http://(?!www\.w3\.org/2000/svg)[^\s\"')]+", t):
+        errors.append(f"Insecure http:// reference in {f}: {url}")
+    if re.search(r"(api[_-]?key|secret|passw(or)?d|bearer\s|AKIA[0-9A-Z]{12,})\s*[:=]", t, re.I):
+        errors.append(f"Possible hard-coded secret in {f}")
+if not (ROOT / ".gitignore").is_file():
+    errors.append(".gitignore missing (risk of committing .env / keys)")
+
+for img in (ROOT / "assets/images").glob("*.jpg"):
+    head = img.read_bytes()[:4]
+    if head[:2] != b"\xff\xd8":
+        errors.append(f"{img.name} has .jpg extension but is not a JPEG")
+    if img.stat().st_size > 400_000:
+        errors.append(f"{img.name} is {img.stat().st_size//1024} KB (>400 KB) - compress for performance")
 if errors:
     print("Portfolio checks failed:")
     for error in errors:
