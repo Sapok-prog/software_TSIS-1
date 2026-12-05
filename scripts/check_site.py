@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Small dependency-free static checks for the Amina portfolio."""
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+js = (ROOT / "js/main.js").read_text(encoding="utf-8")
+content = (ROOT / "js/content.js").read_text(encoding="utf-8")
+errors = []
+
+ids = set(re.findall(r'\bid="([^"]+)"', html))
+href_ids = set(re.findall(r'href="#([^"]+)"', html))
+for missing in sorted(href_ids - ids):
+    errors.append(f"Navigation/anchor target missing: #{missing}")
+
+for file in ("css/style.css", "js/main.js", "js/content.js", "README.md", "AGENTS.md"):
+    if not (ROOT / file).is_file():
+        errors.append(f"Required project file missing: {file}")
+
+for href, rel in re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>', html):
+    # External links opened in new tabs must be protected.
+    tag = re.search(r'<a\b[^>]*href="' + re.escape(href) + r'"[^>]*>', html)
+    if tag and 'target="_blank"' in tag.group(0) and 'rel="noopener noreferrer"' not in tag.group(0):
+        errors.append(f"Unsafe external link attributes: {href}")
+
+for prefix, count in (("FR", 8), ("NFR", 6), ("US", 6), ("AC", 9), ("BL", 6)):
+    for number in range(1, count + 1):
+        token = f"{prefix}-{number:02d}"
+        if token not in content:
+            errors.append(f"Requirement register missing identifier: {token}")
+
+if "innerHTML" in js:
+    errors.append("Avoid innerHTML for dynamic content; use safe DOM APIs.")
+
+if errors:
+    print("Portfolio checks failed:")
+    for error in errors:
+        print(f"- {error}")
+    sys.exit(1)
+
+print("Static portfolio checks passed.")
+print(f"- {len(ids)} section/element IDs found")
+print("- All in-page anchor targets exist")
+print("- Required requirement identifiers are present")
+print("- Dynamic register uses safe DOM APIs")
