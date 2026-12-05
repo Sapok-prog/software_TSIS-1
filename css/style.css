@@ -197,6 +197,20 @@ body{font-size:17px;line-height:1.78;background:var(--paper)}
   .food-copy p{font-size:13px}
   .dance-copy h2{font-size:clamp(48px,12vw,61px)}
   .dance-copy>p:not(.eyebrow){font-size:15px}
+  .dance-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+.dance-placeholder {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+}
   .game-art{height:190px}
   .game-title-art{font-size:23px}
   .game-info h3{font-size:19px}
@@ -207,4 +221,56 @@ body{font-size:17px;line-height:1.78;background:var(--paper)}
   .contact-section h2{font-size:clamp(48px,12vw,64px)}
   .contact-intro{font-size:14px}
   .social-card strong{font-size:12px}
+}
+
+
+
+.dance-placeholder {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    padding: 0;
+}
+
+.dance-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* More breathing room inside the K-pop section */
+.kpop-section .kpop-intro {
+    padding-inline: 10px;
+}
+
+.kpop-section .group-info {
+    padding: 30px 32px 34px;
+}
+
+.kpop-section .song-card {
+    padding: 24px 28px;
+}
+
+.kpop-section .songs-heading {
+    padding-inline: 8px;
+}
+
+.kpop-section {
+    padding-left: 3%;
+    padding-right: 3%;
+}
+
+@media (max-width: 800px) {
+    .kpop-section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+@media (max-width: 560px) {
+    .kpop-section {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
 }
