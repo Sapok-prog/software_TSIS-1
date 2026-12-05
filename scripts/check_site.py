@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 js = (ROOT / "js/main.js").read_text(encoding="utf-8")
 content = (ROOT / "js/content.js").read_text(encoding="utf-8")
+i18n = (ROOT / "js/i18n.js").read_text(encoding="utf-8")
 errors = []
 
 ids = set(re.findall(r'\bid="([^"]+)"', html))
@@ -15,7 +16,7 @@ href_ids = set(re.findall(r'href="#([^"]+)"', html))
 for missing in sorted(href_ids - ids):
     errors.append(f"Navigation/anchor target missing: #{missing}")
 
-for file in ("css/style.css", "js/main.js", "js/content.js", "README.md", "AGENTS.md"):
+for file in ("css/style.css", "js/main.js", "js/content.js", "js/i18n.js", "README.md", "AGENTS.md"):
     if not (ROOT / file).is_file():
         errors.append(f"Required project file missing: {file}")
 
@@ -29,6 +30,15 @@ for prefix, count in (("FR", 8), ("NFR", 6), ("US", 6), ("AC", 9), ("BL", 6)):
     generator = f"{prefix}-${{String(i+1).padStart(2,'0')}}"
     if generator not in content or f"length:{count}" not in content:
         errors.append(f"Requirement register generator missing: {prefix} ({count} items)")
+
+if not all(f'data-lang="{lang}"' in html for lang in ("kk", "ru", "en")):
+    errors.append("Kazakh, Russian and English language controls must all be present.")
+
+if "getValidationMessage" not in i18n or not all(f"{lang}:{{required:" in i18n for lang in ("en", "kk", "ru")):
+    errors.append("Localized validation messages must be provided for all three languages.")
+
+if 'property="og:title"' not in html or 'property="og:description"' not in html:
+    errors.append("Open Graph page metadata is incomplete.")
 
 if "innerHTML" in js:
     errors.append("Avoid innerHTML for dynamic content; use safe DOM APIs.")
@@ -44,3 +54,5 @@ print(f"- {len(ids)} section/element IDs found")
 print("- All in-page anchor targets exist")
 print("- Required requirement identifiers are present")
 print("- Dynamic register uses safe DOM APIs")
+print("- Kazakh, Russian and English language controls are present")
+print("- Localized validation messages and page metadata are present")

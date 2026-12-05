@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f1ed">
   <meta name="description" content="Altynbek Amina — Information Systems student at KBTU, future Java Backend Developer.">
+  <meta property="og:title" content="Altynbek Amina — Personal Portfolio">
+  <meta property="og:description" content="Altynbek Amina — Information Systems student at KBTU, future Java Backend Developer.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <title>Altynbek Amina — Personal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -18,6 +23,11 @@
   <div class="page-grain" aria-hidden="true"></div>
   <header class="site-header" id="top">
     <a class="wordmark" href="#home" aria-label="Amina, home"><span class="wordmark-mark">a.</span><span>amina altynbek</span></a>
+    <div class="language-switch" role="group" aria-label="Choose language">
+      <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button>
+      <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+      <button type="button" data-lang="en" class="active" aria-pressed="true">ENG</button>
+    </div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#journey">Developer journey</a><a href="#kpop">K-pop</a><a href="#food">Food</a><a href="#dance">Dance</a><a href="#gaming">Gaming</a><a href="#workflow">Workflow</a><a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
@@ -101,8 +111,22 @@
 
     <section class="section dance-section section-shell" id="dance">
       <div class="dance-decoration" aria-hidden="true"><span>✳</span><span>♪</span><span>✧</span></div>
-      <div class="dance-copy"><p class="eyebrow">06 — MOVE WITH THE MUSIC</p><h2>Dance is a<br><em>different kind</em><br>of expression.</h2><p>I previously participated in the <strong>Twinkle (Z1)</strong> dance group. I really enjoy dancing to fun, energetic music — it's a way to let go, feel the rhythm and express myself beyond words.</p><div class="dance-caption"><span class="dance-line"></span> A chapter I still remember fondly</div></div>
-      <div class="dance-visual"><div class="dance-frame"><div class="dance-placeholder"><span class="dancer-symbol">✧</span><span>YOUR DANCE MOMENT</span><small>Dance photos can be added here</small></div></div><span class="dance-side-note">TWINKLE · Z1</span></div>
+      <div class="dance-copy"><p class="eyebrow">06 — MOVE WITH THE MUSIC</p><h2>Dance is a<br><em>different kind</em><br>of expression.</h2><p>I previously participated in the <strong>Twinkle (Z1)</strong> dance group. I really enjoy dancing to fun, energetic music — it's a way to let go, feel the rhythm and express myself beyond words.</p><div class="dance-caption"><span class="dance-line"></span> A chapter I still remember fondly</div></div><div class="dance-visual">
+      <div class="dance-visual">
+        <div class="dance-frame">
+          <div class="dance-placeholder">
+            <img
+                src="assets/images/twinkle.jpg"
+                alt="Twinkle K-Fest 2022 dance performance"
+                class="dance-photo"
+            >
+        </div>
+      </div>
+      <span class="dance-side-note">TWINKLE · Z1</span>
+</div>
+    <span class="dance-side-note">TWINKLE · Z1</span>
+</div>
+      
     </section>
 
     <section class="section gaming-section" id="gaming">
