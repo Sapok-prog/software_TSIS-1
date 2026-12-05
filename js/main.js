@@ -1,22 +1,24 @@
 (() => {
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
+  const menuLabel = (open) => { const lang = window.PORTFOLIO_I18N?.getLanguage?.() || 'en'; const labels = {en:['Open navigation','Close navigation'],kk:['Мәзірді ашу','Мәзірді жабу'],ru:['Открыть меню','Закрыть меню']}; return labels[lang][open ? 1 : 0]; };
   if (menuButton && nav) {
     menuButton.addEventListener('click', () => {
       const expanded = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!expanded));
-      menuButton.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+      menuButton.setAttribute('aria-label', menuLabel(!expanded));
       nav.classList.toggle('open', !expanded);
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Open navigation');
+      menuButton.setAttribute('aria-label', menuLabel(false));
     }));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && nav.classList.contains('open')) {
         nav.classList.remove('open');
         menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', menuLabel(false));
         menuButton.focus();
       }
     });
@@ -25,7 +27,11 @@
   const list = document.getElementById('register-list');
   const filters = document.querySelectorAll('.filter-button');
   const items = window.PORTFOLIO_CONTENT?.requirements || [];
+  let currentFilter = 'all';
   function renderRegister(filter='all') {
+    currentFilter = filter;
+    const lang = window.PORTFOLIO_I18N?.getLanguage?.() || 'en';
+    const labels = {en:{missing:'Source wording not supplied',status:'SOURCE CHECK'},kk:{missing:'Бастапқы мәтін берілмеген',status:'БАСТАПҚЫ МӘТІНДІ ТЕКСЕРУ'},ru:{missing:'Исходная формулировка не предоставлена',status:'ПРОВЕРКА ИСТОЧНИКА'}};
     if (!list) return;
     const visible = filter === 'all' ? items : items.filter(item => item.type === filter);
     list.replaceChildren();
@@ -37,10 +43,10 @@
       id.textContent = item.id;
       const label = document.createElement('span');
       label.className = 'register-label';
-      label.textContent = item.label;
+      label.textContent = item.label === 'Source wording not supplied' ? labels[lang].missing : item.label;
       const status = document.createElement('span');
       status.className = 'register-pending';
-      status.textContent = 'SOURCE CHECK';
+      status.textContent = labels[lang].status;
       row.append(id, label, status);
       list.append(row);
     });
@@ -54,6 +60,7 @@
     renderRegister(button.dataset.filter);
   }));
   renderRegister();
+  window.addEventListener('portfolio:languagechange', () => renderRegister(currentFilter));
 
   const backToTop = document.querySelector('.back-to-top');
   const updateTopButton = () => backToTop?.classList.toggle('visible', window.scrollY > 500);
@@ -66,6 +73,7 @@
     if (window.innerWidth > 800 && nav?.classList.contains('open')) {
       nav.classList.remove('open');
       menuButton?.setAttribute('aria-expanded','false');
+      menuButton?.setAttribute('aria-label', menuLabel(false));
     }
   });
 })();

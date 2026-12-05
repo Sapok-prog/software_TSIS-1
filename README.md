@@ -15,6 +15,7 @@ amina-portfolio/
 ├── css/style.css
 ├── js/
 │   ├── content.js
+│   ├── i18n.js
 │   └── main.js
 ├── assets/images/
 │   └── ADD_YOUR_PHOTO.txt
@@ -22,7 +23,7 @@ amina-portfolio/
 └── README.md
 ```
 
-Add a portrait at `assets/images/photo.jpg` when ready. The fallback is a monogram, not a stock image. Food and game artwork is CSS-generated; no unlicensed image files or music are bundled. Dance imagery is intentionally omitted until you have permission to publish it.
+Add your portrait at `assets/images/photo.jpg` when ready. The fallback is a monogram, not a stock image. The Dance section references your Twinkle performance photo at `assets/images/twinkle.jpg`; add that file with the exact name if you want it displayed. Personal photos are not bundled in this archive. Food and game artwork is CSS-generated; no third-party artwork or music is bundled.
 
 ## Interactions
 
@@ -31,6 +32,9 @@ Add a portrait at `assets/images/photo.jpg` when ready. The fallback is a monogr
 - Filterable engineering requirement register.
 - Six expandable workflow stages.
 - Back-to-top control.
+- Trilingual interface: Kazakh, Russian and English, available from the persistent header on desktop and mobile. The selected language is retained between visits.
+- Translated page title, description, Open Graph metadata, navigation and accessibility labels.
+- Localized validation-message strings are provided through `window.PORTFOLIO_I18N.getValidationMessage(key)` for future forms; the current portfolio intentionally has no contact form.
 - Visible keyboard focus and reduced-motion support.
 - External links open in a new tab with `noopener noreferrer`.
 
@@ -56,6 +60,7 @@ If Node.js is installed, also run:
 
 ```bash
 node --check js/main.js
+node --check js/i18n.js
 node --check js/content.js
 ```
 
