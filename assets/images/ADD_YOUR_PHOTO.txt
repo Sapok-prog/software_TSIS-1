@@ -1,0 +1,1 @@
+Add your portrait here and name it photo.jpg. The website references assets/images/photo.jpg.
