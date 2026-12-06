@@ -1,0 +1,122 @@
+[
+ {
+  "id": "T01",
+  "desc": "CSS custom properties (:root) are applied",
+  "result": "PASS",
+  "detail": "--paper='#fff5f7'"
+ },
+ {
+  "id": "T02",
+  "desc": "Body background colour resolved",
+  "result": "PASS",
+  "detail": "rgb(255, 245, 247)"
+ },
+ {
+  "id": "T03",
+  "desc": "No JavaScript/CSP console or page errors (offline font fetch ignored)",
+  "result": "PASS",
+  "detail": "none"
+ },
+ {
+  "id": "T04",
+  "desc": "No failed local requests (404 etc.)",
+  "result": "PASS",
+  "detail": "none"
+ },
+ {
+  "id": "T05",
+  "desc": "All <img> decode (naturalWidth>0)",
+  "result": "PASS",
+  "detail": "[['assets/images/photo.jpg', 1280], ['assets/images/twinkle.jpg', 960]]"
+ },
+ {
+  "id": "T06",
+  "desc": "All <section> elements are direct children of <main> (well-formed HTML)",
+  "result": "PASS",
+  "detail": "misnested: []"
+ },
+ {
+  "id": "T07",
+  "desc": "All in-page anchors have targets",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "id": "T08",
+  "desc": "All 11 target=_blank links have rel=noopener noreferrer",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "id": "T09",
+  "desc": "Requirement filters show correct category + aria-pressed",
+  "result": "PASS",
+  "detail": "all:['fr', 'nfr', 'us', 'ac', 'bl'] | fr:['fr'] | nfr:['nfr'] | us:['us'] | ac:['ac'] | bl:['bl']"
+ },
+ {
+  "id": "T10",
+  "desc": "Workflow stage expands/collapses with keyboard",
+  "result": "PASS",
+  "detail": "after Enter=True, after 2nd Enter=False"
+ },
+ {
+  "id": "T11",
+  "desc": "Back-to-top appears after scroll and returns to top",
+  "result": "PASS",
+  "detail": "opacity=1, scrollY after=0"
+ },
+ {
+  "id": "T12",
+  "desc": "Language switch to RU works and persists after reload",
+  "result": "PASS",
+  "detail": "lang=ru/ru, h1='\u0421\u0442\u0440\u043e\u044e \u0441\u0432\u043e\u0451 \u0431\u0443\u0434\u0443\u0449\u0435\u0435,\n\u0441\u0442\u0440\u043e\u043a\u0430 \u0437\u0430 '"
+ },
+ {
+  "id": "T13-360",
+  "desc": "No horizontal overflow at 360px",
+  "result": "FAIL",
+  "detail": "scrollWidth=574"
+ },
+ {
+  "id": "T13-768",
+  "desc": "No horizontal overflow at 768px",
+  "result": "FAIL",
+  "detail": "scrollWidth=933"
+ },
+ {
+  "id": "T13-1280",
+  "desc": "No horizontal overflow at 1280px",
+  "result": "PASS",
+  "detail": "scrollWidth=1280"
+ },
+ {
+  "id": "T14",
+  "desc": "Mobile menu opens, closes on link select and on Escape",
+  "result": "PASS",
+  "detail": "open=True, closeOnLink=True, closeOnEsc=True"
+ },
+ {
+  "id": "T15",
+  "desc": "prefers-reduced-motion disables smooth scrolling",
+  "result": "PASS",
+  "detail": "scroll-behavior=auto"
+ },
+ {
+  "id": "T16",
+  "desc": "Graceful failure: page readable when Google Fonts blocked",
+  "result": "PASS",
+  "detail": "Building my future, one line at a time."
+ },
+ {
+  "id": "T17",
+  "desc": "Graceful failure: portrait fallback shows if photo missing",
+  "result": "PASS",
+  "detail": "fallback display=grid"
+ },
+ {
+  "id": "T18",
+  "desc": "XSS probe via URL query/hash not executed",
+  "result": "PASS",
+  "detail": "window.__x undefined"
+ }
+]
